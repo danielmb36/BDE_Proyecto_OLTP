@@ -1,0 +1,19 @@
+-- Procedimiento de sp_inserta
+CREATE OR REPLACE PROCEDURE sp_inserta(
+    p_id_acred CHAR(6),
+    p_nombre_acred VARCHAR(30)
+)
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    IF p_id_acred IS NULL OR TRIM(p_id_acred) = '' THEN
+        RAISE EXCEPTION 'El identificador de acreditación no puede ser nulo o vacío';
+    END IF;
+    INSERT INTO acreditaciones (id_acred, nombre_acred)
+    VALUES (p_id_acred, p_nombre_acred);
+
+    RAISE NOTICE 'Acreditación % insertada con éxito.', p_id_acred;
+END;
+$$;
+
+CALL sp_inserta('ACR011', 'Gestión de Residuos RPBI');

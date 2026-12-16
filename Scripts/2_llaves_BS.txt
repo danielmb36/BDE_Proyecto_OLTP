@@ -1,0 +1,40 @@
+-- LLAVES PRIMARIAS
+ALTER TABLE acreditaciones ADD PRIMARY KEY (id_acred);
+ALTER TABLE medicamentos ADD PRIMARY KEY (id_med);
+ALTER TABLE condicion ADD PRIMARY KEY (id_condicion);
+ALTER TABLE titulo ADD PRIMARY KEY (id_titulo);
+ALTER TABLE direccion ADD PRIMARY KEY (id_direccion);
+ALTER TABLE genero ADD PRIMARY KEY (id_genero);
+ALTER TABLE religion ADD PRIMARY KEY (id_religion);
+ALTER TABLE categoria ADD PRIMARY KEY (id_categoria);
+ALTER TABLE bancosangre ADD PRIMARY KEY (numero_banco);
+ALTER TABLE personal ADD PRIMARY KEY (id_pers);
+ALTER TABLE donantes ADD PRIMARY KEY (codigo_don);
+ALTER TABLE es_prescrito ADD PRIMARY KEY (id_med, codigo_don);
+ALTER TABLE atiende ADD PRIMARY KEY (id_pers, codigo_don, dia_donan);
+ALTER TABLE cuenta_con ADD PRIMARY KEY (id_pers, id_acred);
+
+-- LLAVES FORANEAS
+ALTER TABLE bancosangre ADD FOREIGN KEY (id_direccion) REFERENCES direccion(id_direccion);
+
+ALTER TABLE personal ADD FOREIGN KEY (numero_banco) REFERENCES bancosangre(numero_banco);
+ALTER TABLE personal ADD FOREIGN KEY (id_direccion) REFERENCES direccion(id_direccion);
+ALTER TABLE personal ADD FOREIGN KEY (id_genero) REFERENCES genero(id_genero);
+ALTER TABLE personal ADD FOREIGN KEY (id_religion) REFERENCES religion(id_religion);
+ALTER TABLE personal ADD FOREIGN KEY (id_titulo) REFERENCES titulo(id_titulo);
+ALTER TABLE personal ADD FOREIGN KEY (id_categoria) REFERENCES categoria(id_categoria);
+
+ALTER TABLE donantes ADD FOREIGN KEY (id_direccion) REFERENCES direccion(id_direccion);
+ALTER TABLE donantes ADD FOREIGN KEY (id_genero) REFERENCES genero(id_genero);
+ALTER TABLE donantes ADD FOREIGN KEY (id_religion) REFERENCES religion(id_religion);
+ALTER TABLE donantes ADD FOREIGN KEY (id_condicion) REFERENCES condicion(id_condicion);
+ALTER TABLE donantes ADD FOREIGN KEY (numero_banco) REFERENCES bancosangre(numero_banco);
+
+ALTER TABLE es_prescrito ADD FOREIGN KEY (id_med) REFERENCES medicamentos(id_med);
+ALTER TABLE es_prescrito ADD FOREIGN KEY (codigo_don) REFERENCES donantes(codigo_don);
+
+ALTER TABLE atiende ADD FOREIGN KEY (codigo_don) REFERENCES donantes(codigo_don);
+ALTER TABLE atiende ADD FOREIGN KEY (id_pers) REFERENCES personal(id_pers);
+
+ALTER TABLE cuenta_con ADD FOREIGN KEY (id_acred) REFERENCES acreditaciones(id_acred);
+ALTER TABLE cuenta_con ADD FOREIGN KEY (id_pers) REFERENCES personal(id_pers);

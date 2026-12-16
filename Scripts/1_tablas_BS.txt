@@ -1,0 +1,101 @@
+-- 1. CREACIÓN DE TABLAS BASE
+
+CREATE TABLE acreditaciones (
+    id_acred CHAR(6),
+    nombre_acred VARCHAR(30)
+);
+
+CREATE TABLE medicamentos (
+    id_med CHAR(6),
+    nombre_med VARCHAR(60),
+    descripcion_med TEXT
+);
+
+CREATE TABLE condicion (
+    id_condicion CHAR(6),
+    nombre_condicion VARCHAR(60),
+    grado_condicion INT,
+    desc_condicion TEXT
+);
+
+CREATE TABLE titulo (
+    id_titulo CHAR(6),
+    nombre_titulo VARCHAR(255)
+);
+
+CREATE TABLE direccion (
+    id_direccion CHAR(6),
+    cp CHAR(5),
+    no_int INT,
+    no_ext INT,
+    calle VARCHAR(255)
+);
+
+CREATE TABLE genero (
+    id_genero CHAR(6),
+    nombre_genero VARCHAR(20)
+);
+
+CREATE TABLE religion (
+    id_religion CHAR(6),
+    nombre_religion VARCHAR(50)
+);
+
+CREATE TABLE categoria (
+    id_categoria CHAR(6),
+    nombre_cat VARCHAR(9)
+);
+
+CREATE TABLE bancosangre (
+    numero_banco CHAR(6),
+    nombre_banco VARCHAR(255),
+    id_direccion CHAR(6)
+);
+
+CREATE TABLE personal (
+    id_pers CHAR(6),
+    nombre_pers VARCHAR(20),
+    app_pers VARCHAR(20),
+    apm_pers VARCHAR(20),
+    nacimiento_pers DATE,
+    numero_banco CHAR(6),
+    id_direccion CHAR(6),
+    id_genero CHAR(6),
+    id_religion CHAR(6),
+    id_titulo CHAR(6),
+    id_categoria CHAR(6)
+);
+
+CREATE TABLE donantes (
+    codigo_don CHAR(6),
+    nombre_do VARCHAR(20),
+    app_do VARCHAR(20),
+    apm_do VARCHAR(20),
+    nacimiento_do DATE,
+    tel_casa VARCHAR(10),
+    tel_cel VARCHAR(10),
+    tel_trabajo VARCHAR(10),
+    id_direccion CHAR(6),
+    id_genero CHAR(6),
+    id_religion CHAR(6),
+    id_condicion CHAR(6),
+    numero_banco CHAR(6)
+);
+
+CREATE TABLE es_prescrito (
+    id_med CHAR(6),
+    codigo_don CHAR(6)
+);
+
+CREATE TABLE atiende (
+    id_pers CHAR(6),
+    dia_donan DATE,
+    com_donan TEXT,
+    complicacion BOOLEAN,
+    codigo_don CHAR(6)
+);
+
+CREATE TABLE cuenta_con (
+    id_acred CHAR(6),
+    id_pers CHAR(6)
+);

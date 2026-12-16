@@ -1,0 +1,36 @@
+CREATE OR REPLACE PROCEDURE sp_borra(
+    tabla_catalogo VARCHAR,
+    id_registro CHAR(6)
+)
+LANGUAGE plpgsql
+AS $$
+BEGIN
+
+    IF tabla_catalogo = 'religion' THEN
+        DELETE FROM religion
+        WHERE id_religion = id_registro;
+
+    ELSIF tabla_catalogo = 'categoria' THEN
+        DELETE FROM categoria
+        WHERE id_categoria = id_registro;
+
+    ELSIF tabla_catalogo = 'titulo' THEN
+        DELETE FROM titulo
+        WHERE id_titulo = id_registro;
+
+    ELSIF tabla_catalogo = 'genero' THEN
+        DELETE FROM genero
+        WHERE id_genero = id_registro;
+
+    ELSIF tabla_catalogo = 'acreditaciones' THEN
+        DELETE FROM acreditaciones
+        WHERE id_acred = id_registro;
+
+    ELSE
+        RAISE EXCEPTION 
+        'La tabla % no corresponde a una tabla catálogo válida', 
+        tabla_catalogo;
+    END IF;
+
+END;
+$$;

@@ -1,0 +1,98 @@
+CREATE OR REPLACE FUNCTION sp_consultas(
+    -- Parametros Consulta 1
+    p_nombre_do      VARCHAR(20)  DEFAULT 'Ana',
+    p_app_do         VARCHAR(20)  DEFAULT 'Torres',
+    p_apm_do         VARCHAR(20)  DEFAULT 'Vargas',
+    -- Parametro Consulta 2
+    p_nombre_banco   VARCHAR(255) DEFAULT 'Asociacion Juntos X La Vida',
+    -- Parametros Consulta 3
+    p_nombre_pers    VARCHAR(20)  DEFAULT 'Alicia',
+    p_app_pers       VARCHAR(20)  DEFAULT 'Villa',
+    p_apm_pers       VARCHAR(20)  DEFAULT 'Gomez',
+    -- Parametro Consulta 4
+    p_nombre_med     VARCHAR(60)  DEFAULT 'Ibuprofeno 400mg',
+    -- Parametro Consulta 5
+    p_nombre_rel     VARCHAR(50)  DEFAULT 'Catolicismo'
+)
+RETURNS TABLE(linea_reporte TEXT)
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    -- CONSULTA 1
+    RETURN QUERY SELECT format('--- 1. CONDICION Y BANCO DE: %s %s %s ---', p_nombre_do, p_app_do, p_apm_do);
+
+    RETURN QUERY
+    SELECT 
+        format('Donante: %s %s %s | Condicion: %s | Banco: %s',
+               d.nombre_do, d.app_do, d.apm_do, c.nombre_condicion, b.nombre_banco)
+    FROM donantes d
+    JOIN condicion c ON d.id_condicion = c.id_condicion
+    JOIN bancosangre b ON d.numero_banco = b.numero_banco
+    WHERE d.nombre_do = p_nombre_do 
+      AND d.app_do = p_app_do 
+      AND d.apm_do = p_apm_do;
+
+    -- CONSULTA 2
+    RETURN QUERY SELECT format('--- 2. DONACIONES DEL DIA EN: %s ---', p_nombre_banco);
+
+    RETURN QUERY
+    SELECT 
+        format('Banco: %s | Total del dia: %s | Donante: %s %s %s | Condicion: %s (%s)',
+               b.nombre_banco, 
+               COUNT(*) OVER(), 
+               d.nombre_do, d.app_do, d.apm_do, 
+               c.nombre_condicion, 
+               COALESCE(c.desc_condicion, 'Sin descripcion'))
+    FROM atiende a
+    JOIN personal p ON a.id_pers = p.id_pers
+    JOIN bancosangre b ON p.numero_banco = b.numero_banco
+    JOIN donantes d ON a.codigo_don = d.codigo_don
+    JOIN condicion c ON d.id_condicion = c.id_condicion
+    WHERE b.nombre_banco = p_nombre_banco 
+      AND a.dia_donan = CURRENT_DATE;
+
+    -- CONSULTA 3
+    RETURN QUERY SELECT format('--- 3. EXTRACCIONES DEL ULTIMO MES DE: %s %s %s ---', p_nombre_pers, p_app_pers, p_apm_pers);
+
+    RETURN QUERY
+    SELECT 
+        format('Fecha: %s | Total extracciones: %s', a.dia_donan, COUNT(a.codigo_don))
+    FROM personal p
+    JOIN atiende a ON p.id_pers = a.id_pers
+    JOIN donantes d ON a.codigo_don = d.codigo_don 
+    WHERE p.nombre_pers = p_nombre_pers 
+      AND p.app_pers = p_app_pers 
+      AND p.apm_pers = p_apm_pers 
+      AND a.dia_donan >= CURRENT_DATE - INTERVAL '1 month'
+    GROUP BY a.dia_donan
+    ORDER BY a.dia_donan DESC;
+
+    -- CONSULTA 4
+    RETURN QUERY SELECT format('--- 4. DONANTES CON MEDICAMENTO PRESCRITO: %s ---', p_nombre_med);
+
+    RETURN QUERY
+    SELECT 
+        format('Donante: %s %s %s', d.nombre_do, d.app_do, d.apm_do)
+    FROM medicamentos m
+    JOIN es_prescrito ep ON m.id_med = ep.id_med
+    JOIN donantes d ON ep.codigo_don = d.codigo_don
+    WHERE m.nombre_med = p_nombre_med;
+
+    -- CONSULTA 5
+    RETURN QUERY SELECT format('--- 5. DONANTE Y PERSONAL ATENDIENDO CON RELIGION: %s ---', p_nombre_rel);
+
+    RETURN QUERY
+    SELECT 
+        format('Donante: %s %s %s | Personal: %s %s %s | Religion: %s',
+               d.nombre_do, d.app_do, d.apm_do, 
+               p.nombre_pers, p.app_pers, p.apm_pers, 
+               r.nombre_religion)
+    FROM atiende a
+    JOIN donantes d ON a.codigo_don = d.codigo_don
+    JOIN personal p ON a.id_pers = p.id_pers
+    JOIN religion r ON d.id_religion = r.id_religion
+    WHERE d.id_religion = p.id_religion 
+      AND r.nombre_religion = p_nombre_rel;
+
+END;
+$$;

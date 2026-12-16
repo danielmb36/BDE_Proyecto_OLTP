@@ -1,0 +1,42 @@
+--1
+SELECT d.nombre_do, d.app_do, d.apm_do, c.nombre_condicion, b.nombre_banco
+FROM donantes d
+JOIN condicion c ON d.id_condicion = c.id_condicion
+JOIN bancosangre b ON d.numero_banco = b.numero_banco
+WHERE d.nombre_do = 'Ana' AND d.app_do = 'Torres' AND d.apm_do ='Vargas';
+
+--2
+SELECT 
+    b.nombre_banco,
+    COUNT(*) OVER() AS total_donaciones_dia, d.nombre_do, d.app_do, d.apm_do, c.nombre_condicion, c.desc_condicion
+FROM atiende a
+JOIN personal p ON a.id_pers = p.id_pers
+JOIN bancosangre b ON p.numero_banco = b.numero_banco
+JOIN donantes d ON a.codigo_don = d.codigo_don
+JOIN condicion c ON d.id_condicion = c.id_condicion
+WHERE b.nombre_banco = 'Asociación Juntos X La Vida' AND a.dia_donan = CURRENT_DATE;
+
+--3
+SELECT COUNT(a.codigo_don), a.dia_donan
+FROM personal p
+JOIN atiende a ON p.id_pers = a.id_pers
+JOIN donantes d ON a.codigo_don = d.codigo_don 
+WHERE p.nombre_pers = 'Alicia' AND p.app_pers = 'Villa' AND p.apm_pers = 'Gómez' AND
+ a.dia_donan >= CURRENT_DATE - INTERVAL '1 month'
+GROUP BY a.dia_donan;
+
+--4
+SELECT d.nombre_do, d.app_do, d.apm_do
+FROM medicamentos m
+JOIN es_prescrito ep ON m.id_med = ep.id_med
+JOIN donantes d ON ep.codigo_don = d.codigo_don
+WHERE m.nombre_med = 'Ibuprofeno 400mg';
+
+-- 5
+SELECT 
+    d.nombre_do, d.app_do, d.apm_do, p.nombre_pers, p.app_pers, p.apm_pers, r.nombre_religion
+FROM atiende a
+JOIN donantes d ON a.codigo_don = d.codigo_don
+JOIN personal p ON a.id_pers = p.id_pers
+JOIN religion r ON d.id_religion = r.id_religion
+WHERE d.id_religion = p.id_religion AND r.nombre_religion = 'Catolicismo';

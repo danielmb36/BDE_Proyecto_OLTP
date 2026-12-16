@@ -1,0 +1,4 @@
+--INDICES
+CREATE INDEX idx_atiende_pers_fecha ON atiende (id_pers, dia_donan);
+CREATE INDEX idx_donantes_apellidos ON donantes (app_do, apm_do, nombre_do);
+CREATE INDEX idx_donantes_condicion ON donantes (id_condicion);

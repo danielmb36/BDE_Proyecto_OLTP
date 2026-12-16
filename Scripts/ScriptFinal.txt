@@ -1,0 +1,514 @@
+-- 1. CREACIÓN DE TABLAS BASE
+
+CREATE TABLE acreditaciones (
+    id_acred CHAR(6),
+    nombre_acred VARCHAR(30)
+);
+
+CREATE TABLE medicamentos (
+    id_med CHAR(6),
+    nombre_med VARCHAR(60),
+    descripcion_med TEXT
+);
+
+CREATE TABLE condicion (
+    id_condicion CHAR(6),
+    nombre_condicion VARCHAR(60),
+    grado_condicion INT,
+    desc_condicion TEXT
+);
+
+CREATE TABLE titulo (
+    id_titulo CHAR(6),
+    nombre_titulo VARCHAR(255)
+);
+
+CREATE TABLE direccion (
+    id_direccion CHAR(6),
+    cp CHAR(5),
+    no_int INT,
+    no_ext INT,
+    calle VARCHAR(255)
+);
+
+CREATE TABLE genero (
+    id_genero CHAR(6),
+    nombre_genero VARCHAR(20)
+);
+
+CREATE TABLE religion (
+    id_religion CHAR(6),
+    nombre_religion VARCHAR(50)
+);
+
+CREATE TABLE categoria (
+    id_categoria CHAR(6),
+    nombre_cat VARCHAR(9)
+);
+
+CREATE TABLE bancosangre (
+    numero_banco CHAR(6),
+    nombre_banco VARCHAR(255),
+    id_direccion CHAR(6)
+);
+
+CREATE TABLE personal (
+    id_pers CHAR(6),
+    nombre_pers VARCHAR(20),
+    app_pers VARCHAR(20),
+    apm_pers VARCHAR(20),
+    nacimiento_pers DATE,
+    numero_banco CHAR(6),
+    id_direccion CHAR(6),
+    id_genero CHAR(6),
+    id_religion CHAR(6),
+    id_titulo CHAR(6),
+    id_categoria CHAR(6)
+);
+
+CREATE TABLE donantes (
+    codigo_don CHAR(6),
+    nombre_do VARCHAR(20),
+    app_do VARCHAR(20),
+    apm_do VARCHAR(20),
+    nacimiento_do DATE,
+    tel_casa VARCHAR(10),
+    tel_cel VARCHAR(10),
+    tel_trabajo VARCHAR(10),
+    id_direccion CHAR(6),
+    id_genero CHAR(6),
+    id_religion CHAR(6),
+    id_condicion CHAR(6),
+    numero_banco CHAR(6)
+);
+
+CREATE TABLE es_prescrito (
+    id_med CHAR(6),
+    codigo_don CHAR(6)
+);
+
+CREATE TABLE atiende (
+    id_pers CHAR(6),
+    dia_donan DATE,
+    com_donan TEXT,
+    complicacion BOOLEAN,
+    codigo_don CHAR(6)
+);
+
+CREATE TABLE cuenta_con (
+    id_acred CHAR(6),
+    id_pers CHAR(6)
+);
+
+-- LLAVES PRIMARIAS
+ALTER TABLE acreditaciones ADD PRIMARY KEY (id_acred);
+ALTER TABLE medicamentos ADD PRIMARY KEY (id_med);
+ALTER TABLE condicion ADD PRIMARY KEY (id_condicion);
+ALTER TABLE titulo ADD PRIMARY KEY (id_titulo);
+ALTER TABLE direccion ADD PRIMARY KEY (id_direccion);
+ALTER TABLE genero ADD PRIMARY KEY (id_genero);
+ALTER TABLE religion ADD PRIMARY KEY (id_religion);
+ALTER TABLE categoria ADD PRIMARY KEY (id_categoria);
+ALTER TABLE bancosangre ADD PRIMARY KEY (numero_banco);
+ALTER TABLE personal ADD PRIMARY KEY (id_pers);
+ALTER TABLE donantes ADD PRIMARY KEY (codigo_don);
+ALTER TABLE es_prescrito ADD PRIMARY KEY (id_med, codigo_don);
+ALTER TABLE atiende ADD PRIMARY KEY (id_pers, codigo_don, dia_donan);
+ALTER TABLE cuenta_con ADD PRIMARY KEY (id_pers, id_acred);
+
+-- LLAVES FORANEAS
+ALTER TABLE bancosangre ADD FOREIGN KEY (id_direccion) REFERENCES direccion(id_direccion);
+
+ALTER TABLE personal ADD FOREIGN KEY (numero_banco) REFERENCES bancosangre(numero_banco);
+ALTER TABLE personal ADD FOREIGN KEY (id_direccion) REFERENCES direccion(id_direccion);
+ALTER TABLE personal ADD FOREIGN KEY (id_genero) REFERENCES genero(id_genero);
+ALTER TABLE personal ADD FOREIGN KEY (id_religion) REFERENCES religion(id_religion);
+ALTER TABLE personal ADD FOREIGN KEY (id_titulo) REFERENCES titulo(id_titulo);
+ALTER TABLE personal ADD FOREIGN KEY (id_categoria) REFERENCES categoria(id_categoria);
+
+ALTER TABLE donantes ADD FOREIGN KEY (id_direccion) REFERENCES direccion(id_direccion);
+ALTER TABLE donantes ADD FOREIGN KEY (id_genero) REFERENCES genero(id_genero);
+ALTER TABLE donantes ADD FOREIGN KEY (id_religion) REFERENCES religion(id_religion);
+ALTER TABLE donantes ADD FOREIGN KEY (id_condicion) REFERENCES condicion(id_condicion);
+ALTER TABLE donantes ADD FOREIGN KEY (numero_banco) REFERENCES bancosangre(numero_banco);
+
+ALTER TABLE es_prescrito ADD FOREIGN KEY (id_med) REFERENCES medicamentos(id_med);
+ALTER TABLE es_prescrito ADD FOREIGN KEY (codigo_don) REFERENCES donantes(codigo_don);
+
+ALTER TABLE atiende ADD FOREIGN KEY (codigo_don) REFERENCES donantes(codigo_don);
+ALTER TABLE atiende ADD FOREIGN KEY (id_pers) REFERENCES personal(id_pers);
+
+ALTER TABLE cuenta_con ADD FOREIGN KEY (id_acred) REFERENCES acreditaciones(id_acred);
+ALTER TABLE cuenta_con ADD FOREIGN KEY (id_pers) REFERENCES personal(id_pers);
+
+-- NOT NULL
+ALTER TABLE acreditaciones ALTER COLUMN nombre_acred SET NOT NULL;
+
+ALTER TABLE medicamentos ALTER COLUMN nombre_med SET NOT NULL;
+ALTER TABLE medicamentos ALTER COLUMN descripcion_med SET NOT NULL;
+
+ALTER TABLE condicion ALTER COLUMN nombre_condicion SET NOT NULL;
+ALTER TABLE condicion ALTER COLUMN desc_condicion SET NOT NULL;
+
+ALTER TABLE titulo ALTER COLUMN nombre_titulo SET NOT NULL;
+
+ALTER TABLE direccion ALTER COLUMN cp SET NOT NULL;
+ALTER TABLE direccion ALTER COLUMN no_ext SET NOT NULL;
+ALTER TABLE direccion ALTER COLUMN calle SET NOT NULL;
+
+ALTER TABLE genero ALTER COLUMN nombre_genero SET NOT NULL;
+
+ALTER TABLE religion ALTER COLUMN nombre_religion SET NOT NULL;
+
+ALTER TABLE categoria ALTER COLUMN nombre_cat SET NOT NULL;
+
+ALTER TABLE bancosangre ALTER COLUMN nombre_banco SET NOT NULL;
+ALTER TABLE bancosangre ALTER COLUMN id_direccion SET NOT NULL;
+
+ALTER TABLE personal ALTER COLUMN nombre_pers SET NOT NULL;
+ALTER TABLE personal ALTER COLUMN app_pers SET NOT NULL;
+ALTER TABLE personal ALTER COLUMN apm_pers SET NOT NULL;
+ALTER TABLE personal ALTER COLUMN nacimiento_pers SET NOT NULL;
+ALTER TABLE personal ALTER COLUMN numero_banco SET NOT NULL;
+ALTER TABLE personal ALTER COLUMN id_direccion SET NOT NULL;
+ALTER TABLE personal ALTER COLUMN id_genero SET NOT NULL;
+ALTER TABLE personal ALTER COLUMN id_religion SET NOT NULL;
+ALTER TABLE personal ALTER COLUMN id_titulo SET NOT NULL;
+ALTER TABLE personal ALTER COLUMN id_categoria SET NOT NULL;
+
+ALTER TABLE donantes ALTER COLUMN nombre_do SET NOT NULL;
+ALTER TABLE donantes ALTER COLUMN app_do SET NOT NULL;
+ALTER TABLE donantes ALTER COLUMN apm_do SET NOT NULL;
+ALTER TABLE donantes ALTER COLUMN nacimiento_do SET NOT NULL;
+ALTER TABLE donantes ALTER COLUMN tel_cel SET NOT NULL;
+ALTER TABLE donantes ALTER COLUMN id_direccion SET NOT NULL;
+ALTER TABLE donantes ALTER COLUMN id_genero SET NOT NULL;
+ALTER TABLE donantes ALTER COLUMN id_religion SET NOT NULL;
+ALTER TABLE donantes ALTER COLUMN id_condicion SET NOT NULL;
+ALTER TABLE donantes ALTER COLUMN numero_banco SET NOT NULL;
+
+ALTER TABLE atiende ALTER COLUMN dia_donan SET NOT NULL;
+ALTER TABLE atiende ALTER COLUMN complicacion SET NOT NULL;
+
+-- DEFAULTS
+ALTER TABLE atiende ALTER COLUMN dia_donan SET DEFAULT CURRENT_DATE;
+ALTER TABLE atiende ALTER COLUMN complicacion SET DEFAULT FALSE;
+
+-- REGLAS CHECK Y UNIQUE
+ALTER TABLE condicion ADD CONSTRAINT grado_condicion_check CHECK (grado_condicion IN (1, 2, 3));
+ALTER TABLE personal ADD CONSTRAINT check_mayor_edad CHECK (nacimiento_pers <= CURRENT_DATE - INTERVAL '18 years');
+ALTER TABLE donantes ADD CONSTRAINT check_mayor_edad_do CHECK (nacimiento_do <= CURRENT_DATE - INTERVAL '18 years');
+ALTER TABLE donantes ADD CONSTRAINT uq_donantes_tel_cel UNIQUE (tel_cel);
+ALTER TABLE bancosangre ADD CONSTRAINT uq_banco_nombre UNIQUE (nombre_banco);
+
+--INSERCIONES 
+
+INSERT INTO acreditaciones(id_acred, nombre_acred) VALUES
+('ACR001', 'ISO 9001 Gestión Calidad'),
+('ACR002', 'ISO 15189 Lab Clínicos'),
+('ACR003', 'Certificación Banco Sangre'),
+('ACR004', 'Acreditación AABB Sangre'),
+('ACR005', 'Buenas Prácticas Clínicas'),
+('ACR006', 'Seguridad del Paciente'),
+('ACR007', 'Manejo de Biopeligros'),
+('ACR008', 'Soporte Vital Básico (BLS)'),
+('ACR009', 'Soporte Vital Avanzado (ACLS)'),
+('ACR010', 'Control de Infecciones');
+
+INSERT INTO titulo (id_titulo, nombre_titulo) VALUES
+('TIT001', 'Jefatura de Departamento de Biología Hemática'),
+('TIT002', 'Dirección General'),
+('TIT003', 'Coordinación de Banco de Sangre'),
+('TIT004', 'Supervisión de Laboratorio'),
+('TIT005', 'Servicio Social'),
+('TIT006', 'Especialista'),
+('TIT007', 'Auxiliar de Laboratorio Clínico'),
+('TIT008', 'Recepción Medico'),
+('TIT009', 'Jefatura de Trabajo Social'),
+('TIT010', 'Auxiliar de Bioseguridad');
+
+INSERT INTO religion(id_religion, nombre_religion) VALUES
+('REL001', 'Catolicismo'),
+('REL002', 'Protestantismo'),
+('REL003', 'Testigos de Jehová'),
+('REL004', 'Judaísmo'),
+('REL005', 'Islam'),
+('REL006', 'Budismo'),
+('REL007', 'Mormonismo'),
+('REL008', 'Cristianismo Ortodoxo'),
+('REL009', 'Ateísmo / Ninguna'),
+('REL010', 'Agnosticismo');
+
+INSERT INTO direccion(id_direccion, cp, no_int, no_ext, calle) VALUES
+('DIR001', '01000', NULL, 1981, 'Av. Juárez'),
+('DIR002', '02000', 2, 418, 'Calle Reforma'),
+('DIR003', '03000', 3, 90, 'Av. Hidalgo');
+
+INSERT INTO genero(id_genero, nombre_genero) VALUES
+('GEN001', 'Masculino'),
+('GEN002', 'Femenino');
+
+INSERT INTO categoria(id_categoria, nombre_cat) VALUES
+('CAT001', 'Enfermera'),
+('CAT002', 'Enfermero'),
+('CAT003', 'Doctor'),
+('CAT004', 'Doctora');
+
+INSERT INTO medicamentos(id_med, nombre_med, descripcion_med) VALUES
+('MED001', 'Paracetamol 500mg', 'Analgésico estándar'),
+('MED002', 'Ibuprofeno 400mg', 'Antiinflamatorio'),
+('MED003', 'Hierro Oral 100mg', 'Suplemento para hemoglobina');
+
+INSERT INTO condicion(id_condicion, nombre_condicion, grado_condicion, desc_condicion) VALUES
+('CON001', 'Apto', NULL, 'Salud óptima'),
+('CON002', 'Anemia Leve', 2, 'Hemoglobina baja'),
+('CON003', 'Diabetes', 2, 'Paciente en observación por pérdida de memoria');
+
+INSERT INTO bancosangre (numero_banco, nombre_banco, id_direccion) VALUES
+('BAN001', 'Banco Central de México', 'DIR001'),
+('BAN002', 'Asociación Juntos X La Vida', 'DIR003'),
+('BAN003', 'Banco Mexicano Para la Donación', 'DIR002');
+
+INSERT INTO personal (id_pers, nombre_pers, app_pers, apm_pers, nacimiento_pers, numero_banco, id_direccion, id_genero, id_religion, id_titulo, id_categoria) VALUES
+('PER001', 'Carlos', 'Gómez', 'Pérez', '1990-05-15', 'BAN001', 'DIR001', 'GEN001', 'REL001', 'TIT001', 'CAT001'),
+('PER002', 'María', 'López', 'Rojas', '1988-10-20', 'BAN001', 'DIR002', 'GEN002', 'REL002', 'TIT002', 'CAT002'),
+('PER003', 'Alicia', 'Villa', 'Gómez', '1997-06-01', 'BAN002', 'DIR002', 'GEN002', 'REL002', 'TIT002', 'CAT002');
+
+INSERT INTO cuenta_con (id_pers, id_acred) VALUES
+('PER001', 'ACR001'), 
+('PER001', 'ACR002'), 
+('PER001', 'ACR003'), 
+('PER002', 'ACR001'),
+('PER002', 'ACR002'); 
+
+INSERT INTO donantes (codigo_don, nombre_do, app_do, apm_do, nacimiento_do, tel_cel, tel_casa, tel_trabajo, id_direccion, id_genero, id_religion, id_condicion, numero_banco) VALUES
+('DON001', 'Juan', 'Martínez', 'Soto', '1995-03-10', '5566788754', NULL, NULL, 'DIR001', 'GEN001', 'REL001', 'CON001', 'BAN001'),
+('DON002', 'Ana', 'Torres', 'Vargas', '1992-07-22', '5589764312', NULL, NULL, 'DIR002', 'GEN002', 'REL002', 'CON002', 'BAN002'),
+('DON003', 'Luis', 'Ramírez', 'Cruz', '2001-12-01', '5689342156', NULL, NULL, 'DIR003', 'GEN001', 'REL001', 'CON001', 'BAN003'),
+('DON004', 'Sofía', 'Hernández', 'Mendoza', '1998-04-12', '5511223344', 5597654212, 5514967821, 'DIR001', 'GEN002', 'REL001', 'CON001', 'BAN002'),
+('DON005', 'Mateo', 'Navarro', 'Ríos', '2003-11-28', '5599887766', NULL, 5567343209, 'DIR003', 'GEN001', 'REL009', 'CON002', 'BAN002');
+
+INSERT INTO atiende (id_pers, codigo_don, dia_donan, complicacion, com_donan) VALUES
+('PER003', 'DON002', DEFAULT, FALSE, 'Donación exitosa sin incidentes'),
+('PER003', 'DON001', DEFAULT, FALSE, 'Procedimiento completado rápidamente'),
+('PER001', 'DON003', DEFAULT, TRUE,  'Ligera baja de presión al finalizar'),
+('PER003', 'DON001', '2026-09-18', FALSE, 'Extracción estándar 450ml'),
+('PER003', 'DON002', '2026-09-17', TRUE,  'Nausea leve, requirió reposo en camilla'),
+('PER002', 'DON003', '2026-09-20', FALSE, 'Muestra obtenida sin complicaciones'),
+('PER001', 'DON001', '2026-05-15', FALSE, 'Donación periódica exitosa'),
+('PER002', 'DON002', '2026-06-18', FALSE, 'Donación rápida, buena volemia'),
+('PER003', 'DON003', '2026-07-02', FALSE, 'Sin novedades en el proceso');
+
+INSERT INTO es_prescrito (id_med, codigo_don) VALUES
+('MED003', 'DON002'),
+('MED001', 'DON003'),
+('MED002', 'DON003'),
+('MED002', 'DON001'); 
+
+--INDICES
+CREATE INDEX idx_atiende_pers_fecha ON atiende (id_pers, dia_donan);
+CREATE INDEX idx_donantes_apellidos ON donantes (app_do, apm_do, nombre_do);
+CREATE INDEX idx_donantes_condicion ON donantes (id_condicion);
+
+-- Procedimiento de sp_inserta
+CREATE OR REPLACE PROCEDURE sp_inserta(
+    p_id_acred CHAR(6),
+    p_nombre_acred VARCHAR(30)
+)
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    IF p_id_acred IS NULL OR TRIM(p_id_acred) = '' THEN
+        RAISE EXCEPTION 'El identificador de acreditación no puede ser nulo o vacío';
+    END IF;
+    INSERT INTO acreditaciones (id_acred, nombre_acred)
+    VALUES (p_id_acred, p_nombre_acred);
+
+    RAISE NOTICE 'Acreditación % insertada con éxito.', p_id_acred;
+END;
+$$;
+
+CALL sp_inserta('ACR011', 'Gestión de Residuos RPBI');
+
+--1
+SELECT d.nombre_do, d.app_do, d.apm_do, c.nombre_condicion, b.nombre_banco
+FROM donantes d
+JOIN condicion c ON d.id_condicion = c.id_condicion
+JOIN bancosangre b ON d.numero_banco = b.numero_banco
+WHERE d.nombre_do = 'Ana' AND d.app_do = 'Torres' AND d.apm_do ='Vargas';
+
+--2
+SELECT 
+    b.nombre_banco,
+    COUNT(*) OVER() AS total_donaciones_dia, d.nombre_do, d.app_do, d.apm_do, c.nombre_condicion, c.desc_condicion
+FROM atiende a
+JOIN personal p ON a.id_pers = p.id_pers
+JOIN bancosangre b ON p.numero_banco = b.numero_banco
+JOIN donantes d ON a.codigo_don = d.codigo_don
+JOIN condicion c ON d.id_condicion = c.id_condicion
+WHERE b.nombre_banco = 'Asociación Juntos X La Vida' AND a.dia_donan = CURRENT_DATE;
+
+--3
+SELECT COUNT(a.codigo_don), a.dia_donan
+FROM personal p
+JOIN atiende a ON p.id_pers = a.id_pers
+JOIN donantes d ON a.codigo_don = d.codigo_don 
+WHERE p.nombre_pers = 'Alicia' AND p.app_pers = 'Villa' AND p.apm_pers = 'Gómez' AND
+ a.dia_donan >= CURRENT_DATE - INTERVAL '1 month'
+GROUP BY a.dia_donan;
+
+--4
+SELECT d.nombre_do, d.app_do, d.apm_do
+FROM medicamentos m
+JOIN es_prescrito ep ON m.id_med = ep.id_med
+JOIN donantes d ON ep.codigo_don = d.codigo_don
+WHERE m.nombre_med = 'Ibuprofeno 400mg';
+
+-- 5
+SELECT 
+    d.nombre_do, d.app_do, d.apm_do, p.nombre_pers, p.app_pers, p.apm_pers, r.nombre_religion
+FROM atiende a
+JOIN donantes d ON a.codigo_don = d.codigo_don
+JOIN personal p ON a.id_pers = p.id_pers
+JOIN religion r ON d.id_religion = r.id_religion
+WHERE d.id_religion = p.id_religion AND r.nombre_religion = 'Catolicismo';
+
+CREATE OR REPLACE FUNCTION sp_consultas(
+    -- Parametros Consulta 1
+    p_nombre_do      VARCHAR(20)  DEFAULT 'Ana',
+    p_app_do         VARCHAR(20)  DEFAULT 'Torres',
+    p_apm_do         VARCHAR(20)  DEFAULT 'Vargas',
+    -- Parametro Consulta 2
+    p_nombre_banco   VARCHAR(255) DEFAULT 'Asociacion Juntos X La Vida',
+    -- Parametros Consulta 3
+    p_nombre_pers    VARCHAR(20)  DEFAULT 'Alicia',
+    p_app_pers       VARCHAR(20)  DEFAULT 'Villa',
+    p_apm_pers       VARCHAR(20)  DEFAULT 'Gomez',
+    -- Parametro Consulta 4
+    p_nombre_med     VARCHAR(60)  DEFAULT 'Ibuprofeno 400mg',
+    -- Parametro Consulta 5
+    p_nombre_rel     VARCHAR(50)  DEFAULT 'Catolicismo'
+)
+RETURNS TABLE(linea_reporte TEXT)
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    -- CONSULTA 1
+    RETURN QUERY SELECT format('--- 1. CONDICION Y BANCO DE: %s %s %s ---', p_nombre_do, p_app_do, p_apm_do);
+
+    RETURN QUERY
+    SELECT 
+        format('Donante: %s %s %s | Condicion: %s | Banco: %s',
+               d.nombre_do, d.app_do, d.apm_do, c.nombre_condicion, b.nombre_banco)
+    FROM donantes d
+    JOIN condicion c ON d.id_condicion = c.id_condicion
+    JOIN bancosangre b ON d.numero_banco = b.numero_banco
+    WHERE d.nombre_do = p_nombre_do 
+      AND d.app_do = p_app_do 
+      AND d.apm_do = p_apm_do;
+
+    -- CONSULTA 2
+    RETURN QUERY SELECT format('--- 2. DONACIONES DEL DIA EN: %s ---', p_nombre_banco);
+
+    RETURN QUERY
+    SELECT 
+        format('Banco: %s | Total del dia: %s | Donante: %s %s %s | Condicion: %s (%s)',
+               b.nombre_banco, 
+               COUNT(*) OVER(), 
+               d.nombre_do, d.app_do, d.apm_do, 
+               c.nombre_condicion, 
+               COALESCE(c.desc_condicion, 'Sin descripcion'))
+    FROM atiende a
+    JOIN personal p ON a.id_pers = p.id_pers
+    JOIN bancosangre b ON p.numero_banco = b.numero_banco
+    JOIN donantes d ON a.codigo_don = d.codigo_don
+    JOIN condicion c ON d.id_condicion = c.id_condicion
+    WHERE b.nombre_banco = p_nombre_banco 
+      AND a.dia_donan = CURRENT_DATE;
+
+    -- CONSULTA 3
+    RETURN QUERY SELECT format('--- 3. EXTRACCIONES DEL ULTIMO MES DE: %s %s %s ---', p_nombre_pers, p_app_pers, p_apm_pers);
+
+    RETURN QUERY
+    SELECT 
+        format('Fecha: %s | Total extracciones: %s', a.dia_donan, COUNT(a.codigo_don))
+    FROM personal p
+    JOIN atiende a ON p.id_pers = a.id_pers
+    JOIN donantes d ON a.codigo_don = d.codigo_don 
+    WHERE p.nombre_pers = p_nombre_pers 
+      AND p.app_pers = p_app_pers 
+      AND p.apm_pers = p_apm_pers 
+      AND a.dia_donan >= CURRENT_DATE - INTERVAL '1 month'
+    GROUP BY a.dia_donan
+    ORDER BY a.dia_donan DESC;
+
+    -- CONSULTA 4
+    RETURN QUERY SELECT format('--- 4. DONANTES CON MEDICAMENTO PRESCRITO: %s ---', p_nombre_med);
+
+    RETURN QUERY
+    SELECT 
+        format('Donante: %s %s %s', d.nombre_do, d.app_do, d.apm_do)
+    FROM medicamentos m
+    JOIN es_prescrito ep ON m.id_med = ep.id_med
+    JOIN donantes d ON ep.codigo_don = d.codigo_don
+    WHERE m.nombre_med = p_nombre_med;
+
+    -- CONSULTA 5
+    RETURN QUERY SELECT format('--- 5. DONANTE Y PERSONAL ATENDIENDO CON RELIGION: %s ---', p_nombre_rel);
+
+    RETURN QUERY
+    SELECT 
+        format('Donante: %s %s %s | Personal: %s %s %s | Religion: %s',
+               d.nombre_do, d.app_do, d.apm_do, 
+               p.nombre_pers, p.app_pers, p.apm_pers, 
+               r.nombre_religion)
+    FROM atiende a
+    JOIN donantes d ON a.codigo_don = d.codigo_don
+    JOIN personal p ON a.id_pers = p.id_pers
+    JOIN religion r ON d.id_religion = r.id_religion
+    WHERE d.id_religion = p.id_religion 
+      AND r.nombre_religion = p_nombre_rel;
+
+END;
+$$;
+
+CREATE OR REPLACE PROCEDURE sp_borra(
+    tabla_catalogo VARCHAR,
+    id_registro CHAR(6)
+)
+LANGUAGE plpgsql
+AS $$
+BEGIN
+
+    IF tabla_catalogo = 'religion' THEN
+        DELETE FROM religion
+        WHERE id_religion = id_registro;
+
+    ELSIF tabla_catalogo = 'categoria' THEN
+        DELETE FROM categoria
+        WHERE id_categoria = id_registro;
+
+    ELSIF tabla_catalogo = 'titulo' THEN
+        DELETE FROM titulo
+        WHERE id_titulo = id_registro;
+
+    ELSIF tabla_catalogo = 'genero' THEN
+        DELETE FROM genero
+        WHERE id_genero = id_registro;
+
+    ELSIF tabla_catalogo = 'acreditaciones' THEN
+        DELETE FROM acreditaciones
+        WHERE id_acred = id_registro;
+
+    ELSE
+        RAISE EXCEPTION 
+        'La tabla % no corresponde a una tabla catálogo válida', 
+        tabla_catalogo;
+    END IF;
+
+END;
+$$;
+
+DELETE FROM religion WHERE id_religion = 'REL001'; 
+UPDATE condicion SET grado_condicion = 5 WHERE id_condicion = 'CON002'; 
+INSERT INTO religion ( id_religion, nombre_religion ) VALUES ( 'REL011', NULL ); 

@@ -1,0 +1,104 @@
+--INSERCIONES 
+
+INSERT INTO acreditaciones(id_acred, nombre_acred) VALUES
+('ACR001', 'ISO 9001 Gestión Calidad'),
+('ACR002', 'ISO 15189 Lab Clínicos'),
+('ACR003', 'Certificación Banco Sangre'),
+('ACR004', 'Acreditación AABB Sangre'),
+('ACR005', 'Buenas Prácticas Clínicas'),
+('ACR006', 'Seguridad del Paciente'),
+('ACR007', 'Manejo de Biopeligros'),
+('ACR008', 'Soporte Vital Básico (BLS)'),
+('ACR009', 'Soporte Vital Avanzado (ACLS)'),
+('ACR010', 'Control de Infecciones');
+
+INSERT INTO titulo (id_titulo, nombre_titulo) VALUES
+('TIT001', 'Jefatura de Departamento de Biología Hemática'),
+('TIT002', 'Dirección General'),
+('TIT003', 'Coordinación de Banco de Sangre'),
+('TIT004', 'Supervisión de Laboratorio'),
+('TIT005', 'Servicio Social'),
+('TIT006', 'Especialista'),
+('TIT007', 'Auxiliar de Laboratorio Clínico'),
+('TIT008', 'Recepción Medico'),
+('TIT009', 'Jefatura de Trabajo Social'),
+('TIT010', 'Auxiliar de Bioseguridad');
+
+INSERT INTO religion(id_religion, nombre_religion) VALUES
+('REL001', 'Catolicismo'),
+('REL002', 'Protestantismo'),
+('REL003', 'Testigos de Jehová'),
+('REL004', 'Judaísmo'),
+('REL005', 'Islam'),
+('REL006', 'Budismo'),
+('REL007', 'Mormonismo'),
+('REL008', 'Cristianismo Ortodoxo'),
+('REL009', 'Ateísmo / Ninguna'),
+('REL010', 'Agnosticismo');
+
+INSERT INTO direccion(id_direccion, cp, no_int, no_ext, calle) VALUES
+('DIR001', '01000', NULL, 1981, 'Av. Juárez'),
+('DIR002', '02000', 2, 418, 'Calle Reforma'),
+('DIR003', '03000', 3, 90, 'Av. Hidalgo');
+
+INSERT INTO genero(id_genero, nombre_genero) VALUES
+('GEN001', 'Masculino'),
+('GEN002', 'Femenino');
+
+INSERT INTO categoria(id_categoria, nombre_cat) VALUES
+('CAT001', 'Enfermera'),
+('CAT002', 'Enfermero'),
+('CAT003', 'Doctor'),
+('CAT004', 'Doctora');
+
+INSERT INTO medicamentos(id_med, nombre_med, descripcion_med) VALUES
+('MED001', 'Paracetamol 500mg', 'Analgésico estándar'),
+('MED002', 'Ibuprofeno 400mg', 'Antiinflamatorio'),
+('MED003', 'Hierro Oral 100mg', 'Suplemento para hemoglobina');
+
+INSERT INTO condicion(id_condicion, nombre_condicion, grado_condicion, desc_condicion) VALUES
+('CON001', 'Apto', NULL, 'Salud óptima'),
+('CON002', 'Anemia Leve', 2, 'Hemoglobina baja'),
+('CON003', 'Diabetes', 2, 'Paciente en observación por pérdida de memoria');
+
+INSERT INTO bancosangre (numero_banco, nombre_banco, id_direccion) VALUES
+('BAN001', 'Banco Central de México', 'DIR001'),
+('BAN002', 'Asociación Juntos X La Vida', 'DIR003'),
+('BAN003', 'Banco Mexicano Para la Donación', 'DIR002');
+
+INSERT INTO personal (id_pers, nombre_pers, app_pers, apm_pers, nacimiento_pers, numero_banco, id_direccion, id_genero, id_religion, id_titulo, id_categoria) VALUES
+('PER001', 'Carlos', 'Gómez', 'Pérez', '1990-05-15', 'BAN001', 'DIR001', 'GEN001', 'REL001', 'TIT001', 'CAT001'),
+('PER002', 'María', 'López', 'Rojas', '1988-10-20', 'BAN001', 'DIR002', 'GEN002', 'REL002', 'TIT002', 'CAT002'),
+('PER003', 'Alicia', 'Villa', 'Gómez', '1997-06-01', 'BAN002', 'DIR002', 'GEN002', 'REL002', 'TIT002', 'CAT002');
+
+INSERT INTO cuenta_con (id_pers, id_acred) VALUES
+('PER001', 'ACR001'), 
+('PER001', 'ACR002'), 
+('PER001', 'ACR003'), 
+('PER002', 'ACR001'),
+('PER002', 'ACR002'); 
+
+INSERT INTO donantes (codigo_don, nombre_do, app_do, apm_do, nacimiento_do, tel_cel, tel_casa, tel_trabajo, id_direccion, id_genero, id_religion, id_condicion, numero_banco) VALUES
+('DON001', 'Juan', 'Martínez', 'Soto', '1995-03-10', '5566788754', NULL, NULL, 'DIR001', 'GEN001', 'REL001', 'CON001', 'BAN001'),
+('DON002', 'Ana', 'Torres', 'Vargas', '1992-07-22', '5589764312', NULL, NULL, 'DIR002', 'GEN002', 'REL002', 'CON002', 'BAN002'),
+('DON003', 'Luis', 'Ramírez', 'Cruz', '2001-12-01', '5689342156', NULL, NULL, 'DIR003', 'GEN001', 'REL001', 'CON001', 'BAN003'),
+('DON004', 'Sofía', 'Hernández', 'Mendoza', '1998-04-12', '5511223344', 5597654212, 5514967821, 'DIR001', 'GEN002', 'REL001', 'CON001', 'BAN002'),
+('DON005', 'Mateo', 'Navarro', 'Ríos', '2003-11-28', '5599887766', NULL, 5567343209, 'DIR003', 'GEN001', 'REL009', 'CON002', 'BAN002');
+
+INSERT INTO atiende (id_pers, codigo_don, dia_donan, complicacion, com_donan) VALUES
+('PER003', 'DON002', DEFAULT, FALSE, 'Donación exitosa sin incidentes'),
+('PER003', 'DON001', DEFAULT, FALSE, 'Procedimiento completado rápidamente'),
+('PER001', 'DON003', DEFAULT, TRUE,  'Ligera baja de presión al finalizar'),
+('PER003', 'DON001', '2026-09-18', FALSE, 'Extracción estándar 450ml'),
+('PER003', 'DON002', '2026-09-17', TRUE,  'Nausea leve, requirió reposo en camilla'),
+('PER002', 'DON003', '2026-09-20', FALSE, 'Muestra obtenida sin complicaciones'),
+('PER001', 'DON001', '2026-05-15', FALSE, 'Donación periódica exitosa'),
+('PER002', 'DON002', '2026-06-18', FALSE, 'Donación rápida, buena volemia'),
+('PER003', 'DON003', '2026-07-02', FALSE, 'Sin novedades en el proceso');
+
+INSERT INTO es_prescrito (id_med, codigo_don) VALUES
+('MED003', 'DON002'),
+('MED001', 'DON003'),
+('MED002', 'DON003'),
+('MED002', 'DON001'); 
+

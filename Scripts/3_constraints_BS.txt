@@ -1,0 +1,59 @@
+-- NOT NULL
+ALTER TABLE acreditaciones ALTER COLUMN nombre_acred SET NOT NULL;
+
+ALTER TABLE medicamentos ALTER COLUMN nombre_med SET NOT NULL;
+ALTER TABLE medicamentos ALTER COLUMN descripcion_med SET NOT NULL;
+
+ALTER TABLE condicion ALTER COLUMN nombre_condicion SET NOT NULL;
+ALTER TABLE condicion ALTER COLUMN desc_condicion SET NOT NULL;
+
+ALTER TABLE titulo ALTER COLUMN nombre_titulo SET NOT NULL;
+
+ALTER TABLE direccion ALTER COLUMN cp SET NOT NULL;
+ALTER TABLE direccion ALTER COLUMN no_ext SET NOT NULL;
+ALTER TABLE direccion ALTER COLUMN calle SET NOT NULL;
+
+ALTER TABLE genero ALTER COLUMN nombre_genero SET NOT NULL;
+
+ALTER TABLE religion ALTER COLUMN nombre_religion SET NOT NULL;
+
+ALTER TABLE categoria ALTER COLUMN nombre_cat SET NOT NULL;
+
+ALTER TABLE bancosangre ALTER COLUMN nombre_banco SET NOT NULL;
+ALTER TABLE bancosangre ALTER COLUMN id_direccion SET NOT NULL;
+
+ALTER TABLE personal ALTER COLUMN nombre_pers SET NOT NULL;
+ALTER TABLE personal ALTER COLUMN app_pers SET NOT NULL;
+ALTER TABLE personal ALTER COLUMN apm_pers SET NOT NULL;
+ALTER TABLE personal ALTER COLUMN nacimiento_pers SET NOT NULL;
+ALTER TABLE personal ALTER COLUMN numero_banco SET NOT NULL;
+ALTER TABLE personal ALTER COLUMN id_direccion SET NOT NULL;
+ALTER TABLE personal ALTER COLUMN id_genero SET NOT NULL;
+ALTER TABLE personal ALTER COLUMN id_religion SET NOT NULL;
+ALTER TABLE personal ALTER COLUMN id_titulo SET NOT NULL;
+ALTER TABLE personal ALTER COLUMN id_categoria SET NOT NULL;
+
+ALTER TABLE donantes ALTER COLUMN nombre_do SET NOT NULL;
+ALTER TABLE donantes ALTER COLUMN app_do SET NOT NULL;
+ALTER TABLE donantes ALTER COLUMN apm_do SET NOT NULL;
+ALTER TABLE donantes ALTER COLUMN nacimiento_do SET NOT NULL;
+ALTER TABLE donantes ALTER COLUMN tel_cel SET NOT NULL;
+ALTER TABLE donantes ALTER COLUMN id_direccion SET NOT NULL;
+ALTER TABLE donantes ALTER COLUMN id_genero SET NOT NULL;
+ALTER TABLE donantes ALTER COLUMN id_religion SET NOT NULL;
+ALTER TABLE donantes ALTER COLUMN id_condicion SET NOT NULL;
+ALTER TABLE donantes ALTER COLUMN numero_banco SET NOT NULL;
+
+ALTER TABLE atiende ALTER COLUMN dia_donan SET NOT NULL;
+ALTER TABLE atiende ALTER COLUMN complicacion SET NOT NULL;
+
+-- DEFAULTS
+ALTER TABLE atiende ALTER COLUMN dia_donan SET DEFAULT CURRENT_DATE;
+ALTER TABLE atiende ALTER COLUMN complicacion SET DEFAULT FALSE;
+
+-- REGLAS CHECK Y UNIQUE
+ALTER TABLE condicion ADD CONSTRAINT grado_condicion_check CHECK (grado_condicion IN (1, 2, 3));
+ALTER TABLE personal ADD CONSTRAINT check_mayor_edad CHECK (nacimiento_pers <= CURRENT_DATE - INTERVAL '18 years');
+ALTER TABLE donantes ADD CONSTRAINT check_mayor_edad_do CHECK (nacimiento_do <= CURRENT_DATE - INTERVAL '18 years');
+ALTER TABLE donantes ADD CONSTRAINT uq_donantes_tel_cel UNIQUE (tel_cel);
+ALTER TABLE bancosangre ADD CONSTRAINT uq_banco_nombre UNIQUE (nombre_banco);
